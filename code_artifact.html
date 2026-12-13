@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PETS HUT | بيتس هت</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF6EE',
+                        creamDark: '#F0E8D8',
+                        forest: '#1D3B2B',
+                        forestLight: '#2E5841',
+                        wood: '#9A6B43',
+                        woodLight: '#C5956B',
+                        moss: '#5C7A52',
+                        bark: '#3B281B',
+                        honey: '#E5A93C',
+                        nightBg: '#0F1B14',
+                        nightCard: '#17281E',
+                        nightSurface: '#21362A',
+                        nightBorder: '#2E4A39'
+                    },
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            background-image: radial-gradient(rgba(154, 107, 67, 0.14) 1px, transparent 1px);
+            background-size: 22px 22px;
+        }
+
+        .dark body,
+        body.dark {
+            background-image: radial-gradient(rgba(197, 149, 107, 0.08) 1px, transparent 1px);
+        }
+
+        /* لمسات كريسماس بسيطة وصغنطوطة */
+        #festive-overlay {
+        /* لمسات كريسماس بسيطة وهادية في منطقة الهوم فقط */
+        #festive-overlay {
+            position: absolute;
+            top: 38px;
+            left: 0;
+            right: 0;
+            height: 540px;
+            pointer-events: none;
+            z-index: 25;
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.35) 65%, rgba(0, 0, 0, 0) 100%);
+            mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.35) 65%, rgba(0, 0, 0, 0) 100%);
+        }
+
+        .tiny-xmas {
+            position: absolute;
+            top: -22px;
+            user-select: none;
+            opacity: 0.45;
+            animation: tinyXmasFall linear infinite;
+        }
+
+        @keyframes tinyXmasFall {
+            0% {
+                transform: translateY(-14px) translateX(0px);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.45;
+            }
+            80% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(510px) translateX(8px);
+                opacity: 0;
+            }
+        }
+
+        .product-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .modal-backdrop {
+            background-color: rgba(15, 27, 20, 0.62);
+            backdrop-filter: blur(4px);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(154, 107, 67, 0.45);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(154, 107, 67, 0.7);
+        }
+    </style>
+</head>
+<body class="bg-cream text-forest dark:bg-nightBg dark:text-cream antialiased selection:bg-wood/20 overflow-x-hidden">
+
+    <!-- لمسات كريسماس بسيطة وصغنطوطة -->
+    <div id="festive-overlay" aria-hidden="true"></div>
+
+    <!-- الشريط العلوي -->
+    <div class="bg-forest dark:bg-nightSurface text-cream text-xs sm:text-sm py-2 px-4 relative z-40 border-b border-forestLight/30 dark:border-nightBorder">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 font-medium">
+                <span>🏡</span>
+                <span data-i18n="topBannerWelcome">أهلاً بكم في بيتس هت — توصيل في نطاق حدائق الأهرام</span>
+            </div>
+            <div class="flex items-center gap-3 text-cream/90 text-xs">
+                <span id="live-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 font-semibold"></span>
+                <span class="hidden md:inline" data-i18n="topBannerHours">يومياً ١٢ ص - ١٢ م | الجمعة ١ م - ١٢ ص</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- الهيدر الرئيسي -->
+    <header class="sticky top-0 z-40 bg-cream/95 dark:bg-nightCard/95 backdrop-blur-md border-b border-wood/15 dark:border-nightBorder shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+            <!-- الشعار -->
+            <a href="#" class="flex items-center gap-3 group shrink-0">
+                <div class="w-11 h-11 rounded-2xl bg-creamDark dark:bg-nightSurface border border-wood/25 dark:border-nightBorder flex items-center justify-center shadow-inner group-hover:scale-105 transition-transform">
+                    <svg viewBox="0 0 64 64" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10 30L32 12L54 30" stroke="#1D3B2B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="dark:stroke-cream"/>
+                        <path d="M16 27V50C16 51.6569 17.3431 53 19 53H45C46.6569 53 48 51.6569 48 50V27" stroke="#9A6B43" stroke-width="3.2" stroke-linecap="round"/>
+                        <circle cx="26" cy="40" r="3.5" fill="#E5A93C"/>
+                        <circle cx="38" cy="41" r="3" fill="#5C7A52"/>
+                        <path d="M21 16C18 13 14 14 14 17" stroke="#5C7A52" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M43 16C46 13 50 14 50 17" stroke="#5C7A52" stroke-width="2.2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="font-serif font-bold text-lg sm:text-xl tracking-wide text-forest dark:text-cream">PETS HUT</span>
+                    </div>
+                    <p class="text-[11px] text-forest/70 dark:text-cream/70" data-i18n="brandSub">حدائق الأهرام • أكل وإكسسوارات</p>
+                </div>
+            </a>
+
+            <!-- روابط التنقل -->
+            <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-forest/85 dark:text-cream/85">
+                <a href="#animals" class="hover:text-wood dark:hover:text-woodLight transition-colors" data-i18n="navAnimals">الأقسام</a>
+                <a href="#catalog" class="hover:text-wood dark:hover:text-woodLight transition-colors" data-i18n="navShop">المنتجات</a>
+                <a href="#contact" class="hover:text-wood dark:hover:text-woodLight transition-colors" data-i18n="navContact">التواصل والعنوان</a>
+            </nav>
+
+            <!-- أزرار التحكم (اللغة، الدارك/لايت، الحساب، السلة) -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button id="lang-toggle-btn" type="button" class="px-2.5 sm:px-3 py-2 rounded-full text-xs font-bold bg-creamDark dark:bg-nightSurface hover:bg-wood/15 border border-wood/20 dark:border-nightBorder text-forest dark:text-cream transition-colors cursor-pointer" title="Switch Language">
+                    EN
+                </button>
+
+                <button id="theme-toggle-btn" type="button" class="p-2 rounded-full bg-creamDark dark:bg-nightSurface hover:bg-wood/15 border border-wood/20 dark:border-nightBorder text-forest dark:text-cream transition-colors cursor-pointer" aria-label="Toggle Theme">
+                    <span id="theme-icon">🌙</span>
+                </button>
+
+                <button id="open-auth-btn" type="button" class="flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold bg-creamDark dark:bg-nightSurface hover:bg-wood/15 border border-wood/20 dark:border-nightBorder text-forest dark:text-cream transition-colors cursor-pointer">
+                    <span>👤</span>
+                    <span id="auth-btn-label" data-i18n="authBtn">دخول / حساب</span>
+                </button>
+
+                <button id="open-cart-btn" type="button" class="relative flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold bg-forest dark:bg-wood hover:bg-forestLight dark:hover:bg-woodLight text-cream shadow-sm transition-all cursor-pointer">
+                    <span>🛒</span>
+                    <span class="hidden sm:inline" data-i18n="cartBtn">السلة</span>
+                    <span id="cart-total-badge" class="px-2 py-0.5 rounded-full bg-honey text-bark text-xs font-extrabold">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- القسم الترحيبي بنفس layout الصورة -->
+    <section class="py-8 sm:py-12 px-4 sm:px-6 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- العنوان الترحيبي -->
+            <div class="lg:col-span-7 space-y-5 text-center lg:text-start">
+                <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight text-forest dark:text-cream" data-i18n="heroTitle">
+                    أكل وإكسسوارات أليفك توصل لحد باب البيت في حدائق الأهرام
+                </h1>
+
+                <p class="text-sm sm:text-base text-forest/80 dark:text-cream/80 max-w-2xl mx-auto lg:mx-0 leading-relaxed" data-i18n="heroSubtitle">
+                    اختار الأكل المناسب واللعب والإكسسوارات لكلب أو قطة أو طيور أو سمك بسهولة، وأكّد طلبك كاش أو أونلاين في ثواني.
+                </p>
+
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+                    <a href="#catalog" class="px-5 py-2.5 rounded-xl bg-forest dark:bg-wood hover:bg-forestLight dark:hover:bg-woodLight text-cream font-bold text-sm shadow-sm transition-all" data-i18n="heroCtaPrimary">
+                        تسوّق المنتجات ←
+                    </a>
+                    <a href="#contact" class="px-5 py-2.5 rounded-xl bg-white/90 dark:bg-nightCard hover:bg-creamDark border border-wood/25 dark:border-nightBorder text-forest dark:text-cream font-bold text-sm transition-colors" data-i18n="heroCtaSecondary">
+                        العنوان والمواعيد 📍
+                    </a>
+                </div>
+
+                <!-- 3 شارات خفيفة تحت الأزرار كما في الصورة -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 text-start">
+                    <div class="px-3.5 py-2.5 rounded-2xl bg-white/85 dark:bg-nightCard border border-wood/15 dark:border-nightBorder flex items-center gap-2.5">
+                        <span class="text-base">🥣</span>
+                        <span class="text-xs font-bold text-forest dark:text-cream" data-i18n="badgeBalancedFood">أكل متوازن</span>
+                    </div>
+                    <div class="px-3.5 py-2.5 rounded-2xl bg-white/85 dark:bg-nightCard border border-wood/15 dark:border-nightBorder flex items-center gap-2.5">
+                        <span class="text-base">🎀</span>
+                        <span class="text-xs font-bold text-forest dark:text-cream" data-i18n="badgeCozyAcc">إكسسوارات مريحة</span>
+                    </div>
+                    <div class="px-3.5 py-2.5 rounded-2xl bg-white/85 dark:bg-nightCard border border-wood/15 dark:border-nightBorder flex items-center gap-2.5">
+                        <span class="text-base">📍</span>
+                        <span class="text-xs font-bold text-forest dark:text-cream" data-i18n="badgeAhramZone">نطاق حدائق الأهرام</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بطاقة الكوخ الدائرية في اليمين كما في الصورة -->
+            <div class="lg:col-span-5">
+                <div class="relative rounded-3xl bg-white/90 dark:bg-nightCard border border-wood/20 dark:border-nightBorder p-6 sm:p-8 shadow-md text-center">
+                    <div class="w-44 h-44 sm:w-52 sm:h-52 mx-auto rounded-full border-2 border-dashed border-moss/50 bg-cream/80 dark:bg-nightSurface flex items-center justify-center p-4">
+                        <svg viewBox="0 0 140 120" class="w-32 h-28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- كوخ بسيط مع لمسة كريسماس صغيرة -->
+                            <polygon points="70,18 22,56 118,56" fill="#9A6B43" stroke="#1D3B2B" stroke-width="3" stroke-linejoin="round"/>
+                            <rect x="34" y="56" width="72" height="46" rx="4" fill="#FAF6EE" stroke="#1D3B2B" stroke-width="2.8"/>
+                            <rect x="61" y="74" width="18" height="28" rx="2" fill="#C5956B" stroke="#1D3B2B" stroke-width="2.2"/>
+                            <!-- قبعة كريسماس صغيرة على زاوية السقف -->
+                            <polygon points="96,34 114,44 98,48" fill="#C94A4A" stroke="#1D3B2B" stroke-width="1.8" stroke-linejoin="round"/>
+                            <circle cx="96" cy="34" r="3" fill="#FFFFFF" stroke="#1D3B2B" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+
+                    <div class="mt-4 font-serif font-bold text-base tracking-wide text-forest dark:text-cream">PETS HUT</div>
+                    <div class="mt-1 text-xs text-forest/75 dark:text-cream/75" data-i18n="hutCaption">
+                        🐶 كلاب • 🐱 قطط • 🐦 عصافير وطيور • 🐠 سمك
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- أقسام الحيوانات (5 بطاقات شاملة الكل كما في الصورة) -->
+    <section id="animals" class="py-8 px-4 sm:px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-6">
+            <p class="text-xs font-bold text-wood dark:text-woodLight" data-i18n="animalsSubTop">رفقاء الكوخ</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-forest dark:text-cream mt-0.5" data-i18n="animalsHeading">تسوّق حسب أليفك</h2>
+            <p class="text-xs sm:text-sm text-forest/70 dark:text-cream/70 mt-1" data-i18n="animalsDesc">اختر أليفك لعرض الأكل والإكسسوارات المناسبة له.</p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+            <button type="button" data-animal-filter="all" class="animal-card p-4 rounded-2xl bg-forest text-cream border border-forest text-start transition-all cursor-pointer shadow-sm">
+                <div class="text-2xl mb-2">🏡</div>
+                <div class="font-extrabold text-sm text-cream" data-i18n="animalAll">كل الأليفة</div>
+                <div class="text-[11px] text-cream/85 mt-0.5" data-i18n="animalAllSub">جميع المنتجات</div>
+            </button>
+
+            <button type="button" data-animal-filter="dog" class="animal-card p-4 rounded-2xl bg-white/90 dark:bg-nightCard border border-wood/15 dark:border-nightBorder hover:border-wood text-start transition-all cursor-pointer">
+                <div class="text-2xl mb-2">🐶</div>
+                <div class="font-extrabold text-sm text-forest dark:text-cream" data-i18n="animalDog">كلاب</div>
+                <div class="text-[11px] text-forest/65 dark:text-cream/65 mt-0.5" data-i18n="animalDogSub">أكل، أطواق وألعاب</div>
+            </button>
+
+            <button type="button" data-animal-filter="cat" class="animal-card p-4 rounded-2xl bg-white/90 dark:bg-nightCard border border-wood/15 dark:border-nightBorder hover:border-wood text-start transition-all cursor-pointer">
+                <div class="text-2xl mb-2">🐱</div>
+                <div class="font-extrabold text-sm text-forest dark:text-cream" data-i18n="animalCat">قطط</div>
+                <div class="text-[11px] text-forest/65 dark:text-cream/65 mt-0.5" data-i18n="animalCatSub">أكل، أسرة وألعاب</div>
+            </button>
+
+            <button type="button" data-animal-filter="bird" class="animal-card p-4 rounded-2xl bg-white/90 dark:bg-nightCard border border-wood/15 dark:border-nightBorder hover:border-wood text-start transition-all cursor-pointer">
+                <div class="text-2xl mb-2">🐦</div>
+                <div class="font-extrabold text-sm text-forest dark:text-cream" data-i18n="animalBird">عصافير وطيور</div>
+                <div class="text-[11px] text-forest/65 dark:text-cream/65 mt-0.5" data-i18n="animalBirdSub">حبوب، مراجيح وأقفاص</div>
+            </button>
+
+            <button type="button" data-animal-filter="fish" class="animal-card p-4 rounded-2xl bg-white/90 dark:bg-nightCard border border-wood/15 dark:border-nightBorder hover:border-wood text-start transition-all cursor-pointer col-span-2 sm:col-span-1">
+                <div class="text-2xl mb-2">🐠</div>
+                <div class="font-extrabold text-sm text-forest dark:text-cream" data-i18n="animalFish">سمك</div>
+                <div class="text-[11px] text-forest/65 dark:text-cream/65 mt-0.5" data-i18n="animalFishSub">رقائق وديكور أحواض</div>
+            </button>
+        </div>
+    </section>
+
+    <!-- كتالوج الأكل والإكسسوارات (شبكة 4 أعمدة في الديسكتوب كما في الصورة) -->
+    <section id="catalog" class="py-10 px-4 sm:px-6 max-w-7xl mx-auto">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-forest dark:text-cream" data-i18n="catalogHeading">الأكل والإكسسوارات المختارة</h2>
+                <p id="active-filter-summary" class="text-xs sm:text-sm text-forest/70 dark:text-cream/70 mt-1"></p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" data-type-filter="all" class="type-pill px-4 py-1.5 rounded-full text-xs font-bold bg-forest text-cream cursor-pointer" data-i18n="typeAll">الكل</button>
+                <button type="button" data-type-filter="food" class="type-pill px-4 py-1.5 rounded-full text-xs font-bold bg-white/90 dark:bg-nightCard text-forest dark:text-cream border border-wood/20 dark:border-nightBorder cursor-pointer" data-i18n="typeFood">🥣 أكل</button>
+                <button type="button" data-type-filter="accessories" class="type-pill px-4 py-1.5 rounded-full text-xs font-bold bg-white/90 dark:bg-nightCard text-forest dark:text-cream border border-wood/20 dark:border-nightBorder cursor-pointer" data-i18n="typeAcc">🎀 إكسسوارات</button>
+
+                <div class="relative w-full sm:w-56">
+                    <input id="search-input" type="text" class="w-full py-1.5 px-3.5 pr-9 rounded-full bg-white dark:bg-nightCard border border-wood/25 dark:border-nightBorder text-xs sm:text-sm text-forest dark:text-cream placeholder:text-forest/45 dark:placeholder:text-cream/45 focus:outline-none focus:border-wood" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث عن منتج..." />
+                    <span class="absolute top-2 right-3 text-xs opacity-60">🔍</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- شبكة المنتجات 4 أعمدة كما في الصورة -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+    </section>
+
+    <!-- قسم التواصل والعنوان والمواعيد (3 كروت كما في الصورة) -->
+    <section id="contact" class="py-10 px-4 sm:px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-6">
+            <p class="text-xs font-bold text-wood dark:text-woodLight" data-i18n="contactTop">زورونا أو تواصلوا معنا</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-forest dark:text-cream mt-0.5" data-i18n="contactHeading">العنوان، المواعيد والتواصل</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- العنوان والتوصيل -->
+            <div class="p-6 rounded-3xl bg-white/90 dark:bg-nightCard border border-wood/15 dark:border-nightBorder space-y-2 shadow-sm">
+                <div class="text-xl">📍</div>
+                <h3 class="font-extrabold text-base text-forest dark:text-cream" data-i18n="contactAddressTitle">العنوان والتوصيل</h3>
+                <p class="text-xs sm:text-sm text-forest/80 dark:text-cream/80 leading-relaxed" data-i18n="contactAddressText">
+                    حدائق الأهرام، شارع كنيسة العذراء والأنبا رويس ٣٨٣ ح
+                </p>
+                <p class="text-xs font-bold text-wood dark:text-woodLight pt-1" data-i18n="contactDeliveryNote">
+                    توصيل في نطاق حدائق الأهرام
+                </p>
+            </div>
+
+            <!-- مواعيد العمل -->
+            <div class="p-6 rounded-3xl bg-white/90 dark:bg-nightCard border border-wood/15 dark:border-nightBorder space-y-2 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <span class="text-xl">🕒</span>
+                    <span id="contact-status-pill" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-creamDark dark:bg-nightSurface text-forest dark:text-cream"></span>
+                </div>
+                <h3 class="font-extrabold text-base text-forest dark:text-cream" data-i18n="contactHoursTitle">مواعيد العمل</h3>
+                <p class="text-xs sm:text-sm text-forest/80 dark:text-cream/80" data-i18n="contactHoursDaily">
+                    يومياً: من ١٢ ظهراً إلى ١٢ منتصف الليل
+                </p>
+                <p class="text-xs sm:text-sm text-forest/80 dark:text-cream/80" data-i18n="contactHoursFriday">
+                    يوم الجمعة: من ١ ظهراً إلى ١٢ منتصف الليل
+                </p>
+            </div>
+
+            <!-- السوشيال ميديا -->
+            <div class="p-6 rounded-3xl bg-white/90 dark:bg-nightCard border border-wood/15 dark:border-nightBorder space-y-2.5 shadow-sm">
+                <div class="text-xl">💬</div>
+                <h3 class="font-extrabold text-base text-forest dark:text-cream" data-i18n="contactSocialTitle">الصفحات والتواصل</h3>
+                <p class="text-xs text-forest/75 dark:text-cream/75" data-i18n="contactSocialSub">تابعونا على إنستجرام وفيسبوك لأحدث المنتجات والعروض.</p>
+                <div class="flex flex-wrap gap-2 pt-1">
+                    <a href="https://www.instagram.com/pets.hut" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full text-xs font-bold bg-forest dark:bg-wood text-cream hover:opacity-90 transition-opacity">
+                        Instagram (@pets.hut)
+                    </a>
+                    <a href="https://www.facebook.com/profile.php?id=61597159335269&mibextid=rS40aB7S9Ucbxw6v" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full text-xs font-bold bg-wood dark:bg-nightSurface text-cream hover:opacity-90 transition-opacity">
+                        Facebook
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- فوتر أخضر غامق من 3 أعمدة كما في الصورة -->
+    <footer class="bg-forest dark:bg-nightSurface text-cream pt-10 pb-6 px-4 sm:px-6 mt-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/15 text-xs sm:text-sm">
+            <div class="space-y-2">
+                <div class="font-serif font-bold text-lg tracking-wide">PETS HUT</div>
+                <div class="text-[11px] font-bold tracking-wider uppercase text-honey" data-i18n="footerTagline">أكل وإكسسوارات للأليفة</div>
+                <p class="text-xs text-cream/80 leading-relaxed" data-i18n="footerDesc">
+                    متجركم لأكل وإكسسوارات الكلاب، القطط، العصافير والطيور، والأسماك بجودة عالية وأسعار مناسبة في حدائق الأهرام.
+                </p>
+            </div>
+
+            <div class="space-y-2">
+                <div class="font-extrabold text-sm" data-i18n="footerCatsTitle">الأقسام</div>
+                <ul class="space-y-1.5 text-xs text-cream/80">
+                    <li><a href="#catalog" class="hover:text-honey" data-i18n="footerCatDog">أكل ومستلزمات الكلاب</a></li>
+                    <li><a href="#catalog" class="hover:text-honey" data-i18n="footerCatCat">أكل ومستلزمات القطط</a></li>
+                    <li><a href="#catalog" class="hover:text-honey" data-i18n="footerCatBird">حبوب وإكسسوارات الطيور</a></li>
+                    <li><a href="#catalog" class="hover:text-honey" data-i18n="footerCatFish">أكل وديكور أحواض السمك</a></li>
+                </ul>
+            </div>
+
+            <div class="space-y-2">
+                <div class="font-extrabold text-sm" data-i18n="footerAddrTitle">العنوان والمواعيد</div>
+                <p class="text-xs text-cream/85" data-i18n="footerAddrText">📍 حدائق الأهرام، شارع كنيسة العذراء والأنبا رويس ٣٨٣ ح</p>
+                <p class="text-xs text-honey font-semibold" data-i18n="footerDelivery">🛵 توصيل في نطاق حدائق الأهرام</p>
+                <p class="text-xs text-cream/85" data-i18n="footerDaily">🕒 يومياً: ١٢ ظهراً – ١٢ منتصف الليل</p>
+                <p class="text-xs text-cream/85" data-i18n="footerFri">🕒 الجمعة: ١ ظهراً – ١٢ منتصف الليل</p>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-cream/75">
+            <span data-i18n="footerRights">© 2026 PETS HUT — جميع الحقوق محفوظة</span>
+            <span>🎄</span>
+        </div>
+    </footer>
+
+    <!-- نافذة تسجيل الدخول / إنشاء حساب للعملاء -->
+    <div id="auth-modal" class="fixed inset-0 z-50 hidden modal-backdrop items-center justify-center p-4">
+        <div class="w-full max-w-md rounded-3xl bg-cream dark:bg-nightCard border border-wood/25 dark:border-nightBorder p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 id="auth-modal-title" class="text-lg font-extrabold text-forest dark:text-cream" data-i18n="loginTitle">تسجيل الدخول</h3>
+                <button id="close-auth-btn" type="button" class="w-8 h-8 rounded-full bg-creamDark dark:bg-nightSurface text-forest dark:text-cream font-bold cursor-pointer">✕</button>
+            </div>
+
+            <div class="flex rounded-full p-1 bg-creamDark dark:bg-nightSurface border border-wood/15 dark:border-nightBorder">
+                <button id="tab-login" type="button" class="flex-1 py-1.5 rounded-full text-xs font-bold bg-forest text-cream cursor-pointer" data-i18n="tabLogin">دخول</button>
+                <button id="tab-signup" type="button" class="flex-1 py-1.5 rounded-full text-xs font-bold text-forest dark:text-cream cursor-pointer" data-i18n="tabSignup">حساب جديد</button>
+            </div>
+
+            <form id="auth-form" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold mb-1" data-i18n="fieldName">الاسم</label>
+                    <input id="auth-name" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-nightSurface border border-wood/25 dark:border-nightBorder text-sm focus:outline-none focus:border-wood" />
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold mb-1" data-i18n="fieldPhone">رقم الموبايل</label>
+                    <input id="auth-phone" type="tel" required class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-nightSurface border border-wood/25 dark:border-nightBorder text-sm focus:outline-none focus:border-wood" />
+                </div>
+
+                <div id="signup-extra-fields" class="hidden space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold mb-1" data-i18n="fieldAddress">العنوان في حدائق الأهرام</label>
+                        <input id="auth-address" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-nightSurface border border-wood/25 dark:border-nightBorder text-sm focus:outline-none focus:border-wood" />
+                    </div>
+                </div>
+
+                <p id="auth-feedback" class="text-xs font-bold text-moss dark:text-honey min-h-[18px]"></p>
+
+                <div class="flex items-center gap-2 pt-1">
+                    <button id="auth-submit-btn" type="submit" class="flex-1 py-2.5 rounded-full bg-forest dark:bg-wood text-cream font-bold text-sm shadow hover:opacity-95 transition-opacity cursor-pointer" data-i18n="loginSubmit">دخول</button>
+                    <button id="auth-logout-btn" type="button" class="hidden px-4 py-2.5 rounded-full bg-creamDark dark:bg-nightSurface text-xs font-bold text-forest dark:text-cream border border-wood/20 cursor-pointer" data-i18n="logoutBtn">خروج</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة السلة وتأكيد الطلب واختيار طريقة الدفع -->
+    <div id="cart-modal" class="fixed inset-0 z-50 hidden modal-backdrop items-center justify-center p-3 sm:p-4">
+        <div class="w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-3xl bg-cream dark:bg-nightCard border border-wood/25 dark:border-nightBorder p-5 sm:p-6 shadow-2xl space-y-5">
+            <div class="flex items-center justify-between border-b border-wood/15 dark:border-nightBorder pb-3">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl">🛒</span>
+                    <h3 class="text-lg sm:text-xl font-extrabold text-forest dark:text-cream" data-i18n="cartTitle">سلة المشتريات وتأكيد الطلب</h3>
+                </div>
+                <button id="close-cart-btn" type="button" class="w-8 h-8 rounded-full bg-creamDark dark:bg-nightSurface text-forest dark:text-cream font-bold cursor-pointer">✕</button>
+            </div>
+
+            <!-- عناصر السلة -->
+            <div id="cart-items-container" class="space-y-2.5"></div>
+
+            <!-- ملخص الحساب -->
+            <div id="cart-summary-box" class="p-4 rounded-2xl bg-white/80 dark:bg-nightSurface border border-wood/15 dark:border-nightBorder space-y-2 text-sm">
+                <div class="flex justify-between">
+                    <span class="text-forest/75 dark:text-cream/75" data-i18n="subtotalLabel">مجموع المنتجات</span>
+                    <span id="cart-subtotal" class="font-bold">0 ج.م</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-forest/75 dark:text-cream/75" data-i18n="deliveryFeeLabel">توصيل في نطاق حدائق الأهرام</span>
+                    <span id="cart-delivery" class="font-bold">30 ج.م</span>
+                </div>
+                <div class="flex justify-between text-base font-extrabold text-forest dark:text-honey pt-2 border-t border-wood/15 dark:border-nightBorder">
+                    <span data-i18n="totalLabel">الإجمالي</span>
+                    <span id="cart-total">0 ج.م</span>
+                </div>
+            </div>
+
+            <!-- بيانات العميل وطريقة الدفع وتأكيد الطلب -->
+            <form id="checkout-form" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold mb-1" data-i18n="checkoutName">الاسم *</label>
+                        <input id="order-name" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-nightSurface border border-wood/25 dark:border-nightBorder text-sm focus:outline-none focus:border-wood" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1" data-i18n="checkoutPhone">رقم الموبايل *</label>
+                        <input id="order-phone" type="tel" required class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-nightSurface border border-wood/25 dark:border-nightBorder text-sm focus:outline-none focus:border-wood" />
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold mb-1" data-i18n="checkoutAddress">العنوان داخل حدائق الأهرام (بوابة / شارع / عمارة) *</label>
+                    <input id="order-address" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-nightSurface border border-wood/25 dark:border-nightBorder text-sm focus:outline-none focus:border-wood" />
+                </div>
+
+                <!-- طرق الدفع -->
+                <div>
+                    <label class="block text-xs font-bold mb-2" data-i18n="paymentMethodTitle">طريقة الدفع</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <label class="flex items-center gap-2.5 p-3 rounded-2xl bg-white dark:bg-nightSurface border border-wood/25 dark:border-nightBorder cursor-pointer">
+                            <input type="radio" name="paymentMethod" value="cash" checked class="accent-forest" />
+                            <span class="text-xs sm:text-sm font-bold" data-i18n="payCash">💵 كاش عند الاستلام</span>
+                        </label>
+
+                        <label class="flex items-center gap-2.5 p-3 rounded-2xl bg-white dark:bg-nightSurface border border-wood/25 dark:border-nightBorder cursor-pointer">
+                            <input type="radio" name="paymentMethod" value="online" class="accent-forest" />
+                            <span class="text-xs sm:text-sm font-bold" data-i18n="payOnline">💳 دفع أونلاين (InstaPay / محفظة)</span>
+                        </label>
+                    </div>
+
+                    <div id="online-payment-note" class="hidden mt-2.5 p-3 rounded-xl bg-wood/10 dark:bg-nightSurface border border-wood/25 text-xs text-forest dark:text-cream/90 leading-relaxed" data-i18n="onlinePaymentDetails">
+                        عند اختيار الدفع أونلاين، سيتم تسجيل طلبك وتأكيده، وسنتواصل معك لتأكيد بيانات التحويل (InstaPay / محفظة إلكترونية) قبل خروج المندوب.
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold mb-1" data-i18n="checkoutNotes">ملاحظات إضافية (اختياري)</label>
+                    <input id="order-notes" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-nightSurface border border-wood/25 dark:border-nightBorder text-sm focus:outline-none focus:border-wood" />
+                </div>
+
+                <p id="checkout-feedback" class="text-xs sm:text-sm font-bold text-moss dark:text-honey min-h-[20px]"></p>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                    <button id="confirm-order-btn" type="submit" class="flex-1 min-w-[180px] py-3 px-5 rounded-full bg-forest dark:bg-wood hover:bg-forestLight dark:hover:bg-woodLight text-cream font-extrabold text-sm shadow-md transition-all cursor-pointer" data-i18n="confirmOrderBtn">
+                        تأكيد الطلب الآن ✓
+                    </button>
+
+                    <button id="open-admin-btn" type="button" class="text-xs font-bold text-wood dark:text-woodLight hover:underline cursor-pointer" data-i18n="adminLinkBtn">
+                        دخول الأدمن للطلبات
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة الأدمن لمتابعة الطلبات وبيانات العملاء (لا تظهر في الشريط العلوي للزوار) -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden modal-backdrop items-center justify-center p-3 sm:p-4">
+        <div class="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl bg-cream dark:bg-nightCard border border-wood/25 dark:border-nightBorder p-5 sm:p-6 shadow-2xl space-y-5">
+            <div class="flex items-center justify-between border-b border-wood/15 dark:border-nightBorder pb-3">
+                <h3 class="text-lg font-extrabold text-forest dark:text-cream" data-i18n="adminPanelTitle">لوحة متابعة الطلبات والعملاء</h3>
+                <button id="close-admin-btn" type="button" class="w-8 h-8 rounded-full bg-creamDark dark:bg-nightSurface text-forest dark:text-cream font-bold cursor-pointer">✕</button>
+            </div>
+
+            <!-- شاشة دخول الأدمن بكلمة السر -->
+            <div id="admin-login-box" class="space-y-3 py-2">
+                <p class="text-xs text-forest/75 dark:text-cream/75" data-i18n="adminPassHint">أدخل كلمة مرور الإدارة لعرض الطلبات وبيانات العملاء المحفوظة.</p>
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                    <input id="admin-pass-input" type="password" class="flex-1 px-4 py-2.5 rounded-xl bg-white dark:bg-nightSurface border border-wood/25 dark:border-nightBorder text-sm focus:outline-none focus:border-wood" data-i18n-placeholder="adminPassPlaceholder" placeholder="كلمة المرور..." />
+                    <button id="admin-login-submit" type="button" class="px-5 py-2.5 rounded-full bg-forest dark:bg-wood text-cream font-bold text-sm cursor-pointer" data-i18n="adminEnterBtn">دخول</button>
+                </div>
+                <p id="admin-login-error" class="text-xs font-bold text-red-600 dark:text-red-400 min-h-[18px]"></p>
+            </div>
+
+            <!-- محتوى الأدمن بعد الدخول -->
+            <div id="admin-dashboard" class="hidden space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div id="admin-cloud-status" class="text-xs font-bold text-moss dark:text-honey"></div>
+                    <button id="admin-lock-btn" type="button" class="px-3 py-1.5 rounded-full text-xs font-bold bg-creamDark dark:bg-nightSurface border border-wood/20 cursor-pointer" data-i18n="adminLockBtn">إغلاق اللوحة</button>
+                </div>
+
+                <div>
+                    <h4 class="font-extrabold text-sm sm:text-base mb-2.5 text-forest dark:text-cream" data-i18n="adminOrdersHeading">الطلبات المؤكدة</h4>
+                    <div id="admin-orders-list" class="space-y-3"></div>
+                </div>
+
+                <div>
+                    <h4 class="font-extrabold text-sm sm:text-base mb-2.5 text-forest dark:text-cream" data-i18n="adminCustomersHeading">بيانات العملاء المسجلين</h4>
+                    <div id="admin-customers-list" class="space-y-2"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, setDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ===================== إعدادات المتجر وحالة التطبيق =====================
+        const ADMIN_PASSCODE = 'petshut2026';
+        const DELIVERY_FEE = 30;
+
+        const state = {
+            lang: 'ar',
+            dark: false,
+            animalFilter: 'all',
+            typeFilter: 'all',
+            searchQuery: '',
+            cart: {},
+            currentUser: null,
+            authMode: 'login',
+            orders: [],
+            customers: [],
+            cloudReady: false,
+            db: null,
+            userId: null,
+            appId: 'pets-hut-app'
+        };
+
+        // ===================== بيانات المنتجات =====================
+        const PRODUCTS = [
+            {
+                id: 'dog-food-chicken-rice',
+                animal: 'dog',
+                type: 'food',
+                emoji: '🍖',
+                price: 420,
+                ar: { name: 'دراي فود دجاج وأرز للكلاب', desc: 'وجبة يومية متوازنة غنية بالبروتين والفيتامينات.' },
+                en: { name: 'Chicken & Rice Dog Dry Food', desc: 'Balanced daily kibble rich in protein and vitamins.' }
+            },
+            {
+                id: 'dog-treats-bisk',
+                animal: 'dog',
+                type: 'food',
+                emoji: '🦴',
+                price: 95,
+                ar: { name: 'بسكويت مكافآت باللحم للكلاب', desc: 'مقرمش ولذيذ للتدريب والمكافآت اليومية.' },
+                en: { name: 'Savory Meat Dog Treats', desc: 'Crunchy snacks ideal for training and rewards.' }
+            },
+            {
+                id: 'dog-collar-rope',
+                animal: 'dog',
+                type: 'accessories',
+                emoji: '🦮',
+                price: 185,
+                ar: { name: 'طوق وليش متين للتمشية', desc: 'خامة قوية ومريحة لتمشيات يومية آمنة.' },
+                en: { name: 'Durable Walking Collar & Leash', desc: 'Strong and comfortable set for daily walks.' }
+            },
+            {
+                id: 'dog-rope-toy',
+                animal: 'dog',
+                type: 'accessories',
+                emoji: '🎾',
+                price: 110,
+                ar: { name: 'لعبة حبل وشد للكلاب', desc: 'تساعد على اللعب وتسلية الكلب في البيت.' },
+                en: { name: 'Tug Rope & Play Toy', desc: 'Great for active indoor and outdoor play.' }
+            },
+            {
+                id: 'cat-food-salmon',
+                animal: 'cat',
+                type: 'food',
+                emoji: '🐟',
+                price: 360,
+                ar: { name: 'دراي فود سلمون ودجاج للقطط', desc: 'طعم غني يحافظ على لمعان الفرو وصحة القطط.' },
+                en: { name: 'Salmon & Chicken Cat Kibble', desc: 'Tasty recipe supporting coat shine and daily vitality.' }
+            },
+            {
+                id: 'cat-wet-tuna',
+                animal: 'cat',
+                type: 'food',
+                emoji: '🥫',
+                price: 55,
+                ar: { name: 'أكل رطب تونة للقطط', desc: 'وجبة طرية ومحببة للقطط الصغيرة والكبيرة.' },
+                en: { name: 'Tuna Wet Cat Pouch', desc: 'Tender meal loved by kittens and adult cats.' }
+            },
+            {
+                id: 'cat-feather-wand',
+                animal: 'cat',
+                type: 'accessories',
+                emoji: '🪶',
+                price: 85,
+                ar: { name: 'عصا ريش وجرس للقطط', desc: 'لعبة تفاعلية لتحريك نشاط القطط يومياً.' },
+                en: { name: 'Feather & Bell Cat Wand', desc: 'Interactive play wand to keep cats active.' }
+            },
+            {
+                id: 'cat-bowl-wood',
+                animal: 'cat',
+                type: 'accessories',
+                emoji: '🥣',
+                price: 160,
+                ar: { name: 'طبق أكل ومياه مرتفع للقطط', desc: 'تصميم مريح للرقبة وسهل التنظيف.' },
+                en: { name: 'Elevated Cat Food & Water Bowl', desc: 'Neck-friendly design and easy to clean.' }
+            },
+            {
+                id: 'bird-seeds-mix',
+                animal: 'bird',
+                type: 'food',
+                emoji: '🌾',
+                price: 75,
+                ar: { name: 'خلطة حبوب طبيعية للعصافير والطيور', desc: 'بذور منتقاة بعناية للبادجي والكنار والطيور.' },
+                en: { name: 'Natural Seed Mix for Birds', desc: 'Carefully selected seeds for budgies and songbirds.' }
+            },
+            {
+                id: 'bird-swing-perch',
+                animal: 'bird',
+                type: 'accessories',
+                emoji: '🪺',
+                price: 120,
+                ar: { name: 'مرجيحة خشبية وسلم للطيور', desc: 'إكسسوار ممتع لتنشيط الطيور داخل القفص.' },
+                en: { name: 'Wooden Swing & Perch for Birds', desc: 'Fun cage accessory for perching and play.' }
+            },
+            {
+                id: 'fish-flakes-food',
+                animal: 'fish',
+                type: 'food',
+                emoji: '🫧',
+                price: 80,
+                ar: { name: 'رقائق غذائية لأسماك الزينة', desc: 'تطفو لفترة مناسبة ولا تعكر مياه الحوض بسهولة.' },
+                en: { name: 'Ornamental Fish Flakes', desc: 'Floating flakes that keep tank water clear.' }
+            },
+            {
+                id: 'fish-tank-decor',
+                animal: 'fish',
+                type: 'accessories',
+                emoji: '🪸',
+                price: 145,
+                ar: { name: 'نباتات وديكور آمن لحوض السمك', desc: 'يضيف لمسة طبيعية مريحة ومخبأ للأسماك.' },
+                en: { name: 'Aquarium Safe Plants & Decor', desc: 'Natural tank accents and shelter for fish.' }
+            }
+        ];
+
+        // ===================== نصوص الترجمة (عربي / إنجليزي) =====================
+        const I18N = {
+            ar: {
+                topBannerWelcome: 'أهلاً بكم في بيتس هت — توصيل في نطاق حدائق الأهرام',
+                topBannerHours: 'يومياً ١٢ ص - ١٢ م | الجمعة ١ م - ١٢ ص',
+                statusOpen: 'مفتوح الآن',
+                statusClosed: 'مغلق الآن',
+                brandSub: 'حدائق الأهرام • أكل وإكسسوارات',
+                navShop: 'المنتجات',
+                navAnimals: 'الأقسام',
+                navContact: 'التواصل والعنوان',
+                authBtn: 'دخول / حساب',
+                cartBtn: 'السلة',
+                heroTitle: 'أكل وإكسسوارات أليفك توصل لحد باب البيت في حدائق الأهرام',
+                heroSubtitle: 'اختار الأكل المناسب واللعب والإكسسوارات لكلب أو قطة أو طيور أو سمك بسهولة، وأكّد طلبك كاش أو أونلاين في ثواني.',
+                heroCtaPrimary: 'تسوّق المنتجات ←',
+                heroCtaSecondary: 'العنوان والمواعيد 📍',
+                badgeBalancedFood: 'أكل متوازن',
+                badgeCozyAcc: 'إكسسوارات مريحة',
+                badgeAhramZone: 'نطاق حدائق الأهرام',
+                hutCaption: '🐶 كلاب • 🐱 قطط • 🐦 عصافير وطيور • 🐠 سمك',
+                animalsSubTop: 'رفقاء الكوخ',
+                animalsHeading: 'تسوّق حسب أليفك',
+                animalsDesc: 'اختر أليفك لعرض الأكل والإكسسوارات المناسبة له.',
+                animalAll: 'كل الأليفة',
+                animalAllSub: 'جميع المنتجات',
+                animalDog: 'كلاب',
+                animalDogSub: 'أكل، أطواق وألعاب',
+                animalCat: 'قطط',
+                animalCatSub: 'أكل، أسرة وألعاب',
+                animalBird: 'عصافير وطيور',
+                animalBirdSub: 'حبوب، مراجيح وأقفاص',
+                animalFish: 'سمك',
+                animalFishSub: 'رقائق وديكور أحواض',
+                catalogHeading: 'الأكل والإكسسوارات المختارة',
+                typeAll: 'الكل',
+                typeFood: '🥣 أكل',
+                typeAcc: '🎀 إكسسوارات',
+                searchPlaceholder: 'ابحث عن منتج...',
+                addToCart: '+ أضف للسلة',
+                currency: 'ج.م',
+                contactTop: 'زورونا أو تواصلوا معنا',
+                contactHeading: 'العنوان، المواعيد والتواصل',
+                contactAddressTitle: 'العنوان والتوصيل',
+                contactAddressText: 'حدائق الأهرام، شارع كنيسة العذراء والأنبا رويس ٣٨٣ ح',
+                contactDeliveryNote: 'توصيل في نطاق حدائق الأهرام',
+                contactHoursTitle: 'مواعيد العمل',
+                contactHoursDaily: 'يومياً: من ١٢ ظهراً إلى ١٢ منتصف الليل',
+                contactHoursFriday: 'يوم الجمعة: من ١ ظهراً إلى ١٢ منتصف الليل',
+                contactSocialTitle: 'الصفحات والتواصل',
+                contactSocialSub: 'تابعونا على إنستجرام وفيسبوك لأحدث المنتجات والعروض.',
+                footerTagline: 'أكل وإكسسوارات للأليفة',
+                footerDesc: 'متجركم لأكل وإكسسوارات الكلاب، القطط، العصافير والطيور، والأسماك بجودة عالية وأسعار مناسبة في حدائق الأهرام.',
+                footerCatsTitle: 'الأقسام',
+                footerCatDog: 'أكل ومستلزمات الكلاب',
+                footerCatCat: 'أكل ومستلزمات القطط',
+                footerCatBird: 'حبوب وإكسسوارات الطيور',
+                footerCatFish: 'أكل وديكور أحواض السمك',
+                footerAddrTitle: 'العنوان والمواعيد',
+                footerAddrText: '📍 حدائق الأهرام، شارع كنيسة العذراء والأنبا رويس ٣٨٣ ح',
+                footerDelivery: '🛵 توصيل في نطاق حدائق الأهرام',
+                footerDaily: '🕒 يومياً: ١٢ ظهراً – ١٢ منتصف الليل',
+                footerFri: '🕒 الجمعة: ١ ظهراً – ١٢ منتصف الليل',
+                footerRights: '© 2026 PETS HUT — جميع الحقوق محفوظة',
+                cartEmpty: 'السلة فارغة حالياً. أضف منتجات لتأكيد طلبك.',
+                subtotalLabel: 'مجموع المنتجات',
+                deliveryFeeLabel: 'توصيل في نطاق حدائق الأهرام',
+                totalLabel: 'الإجمالي',
+                checkoutName: 'الاسم *',
+                checkoutPhone: 'رقم الموبايل *',
+                checkoutAddress: 'العنوان داخل حدائق الأهرام (بوابة / شارع / عمارة) *',
+                paymentMethodTitle: 'طريقة الدفع',
+                payCash: '💵 كاش عند الاستلام',
+                payOnline: '💳 دفع أونلاين (InstaPay / محفظة)',
+                onlinePaymentDetails: 'عند اختيار الدفع أونلاين، سيتم تسجيل طلبك وتأكيده، وسنتواصل معك لتأكيد بيانات التحويل (InstaPay / محفظة إلكترونية) قبل خروج المندوب.',
+                checkoutNotes: 'ملاحظات إضافية (اختياري)',
+                confirmOrderBtn: 'تأكيد الطلب الآن ✓',
+                adminLinkBtn: 'دخول الأدمن للطلبات',
+                adminPanelTitle: 'لوحة متابعة الطلبات والعملاء',
+                adminPassHint: 'أدخل كلمة مرور الإدارة لعرض الطلبات وبيانات العملاء المحفوظة.',
+                adminPassPlaceholder: 'كلمة المرور...',
+                adminEnterBtn: 'دخول',
+                adminLockBtn: 'إغلاق اللوحة',
+                adminOrdersHeading: 'الطلبات المؤكدة',
+                adminCustomersHeading: 'بيانات العملاء المسجلين',
+                noOrdersYet: 'لا توجد طلبات محفوظة حتى الآن.',
+                noCustomersYet: 'لا يوجد عملاء مسجلون حتى الآن.'
+            },
+            en: {
+                topBannerWelcome: 'Welcome to PETS HUT — Delivery within Hadayek El Ahram',
+                topBannerHours: 'Daily 12 PM - 12 AM | Fri 1 PM - 12 AM',
+                statusOpen: 'Open Now',
+                statusClosed: 'Closed Now',
+                brandSub: 'Hadayek El Ahram • Food & Accessories',
+                navShop: 'Products',
+                navAnimals: 'Companions',
+                navContact: 'Address & Contact',
+                authBtn: 'Log In / Sign Up',
+                cartBtn: 'Cart',
+                heroTitle: 'Pet food & accessories delivered to your door in Hadayek El Ahram',
+                heroSubtitle: 'Pick nutritious food, toys, and accessories for your dog, cat, birds, or fish, and confirm cash or online payment in seconds.',
+                heroCtaPrimary: 'Explore Products →',
+                heroCtaSecondary: 'Address & Hours 📍',
+                badgeBalancedFood: 'Balanced Food',
+                badgeCozyAcc: 'Cozy Accessories',
+                badgeAhramZone: 'Hadayek El Ahram Area',
+                hutCaption: '🐶 Dogs • 🐱 Cats • 🐦 Birds • 🐠 Fish',
+                animalsSubTop: 'Hut Companions',
+                animalsHeading: 'Shop by Companion',
+                animalsDesc: 'Select your pet to browse tailored food & accessories.',
+                animalAll: 'All Pets',
+                animalAllSub: 'All products',
+                animalDog: 'Dogs',
+                animalDogSub: 'Food, collars & toys',
+                animalCat: 'Cats',
+                animalCatSub: 'Food, beds & supplies',
+                animalBird: 'Birds',
+                animalBirdSub: 'Seeds, swings & cages',
+                animalFish: 'Fish',
+                animalFishSub: 'Flakes & tank decor',
+                catalogHeading: 'Curated Food & Accessories',
+                typeAll: 'All',
+                typeFood: '🥣 Food',
+                typeAcc: '🎀 Accessories',
+                searchPlaceholder: 'Search food, collar, tank...',
+                addToCart: '+ Add to Cart',
+                currency: 'EGP',
+                contactTop: 'Visit or Contact Us',
+                contactHeading: 'Address, Hours & Contact',
+                contactAddressTitle: 'Address & Delivery',
+                contactAddressText: 'Hadayek El Ahram, Kanisat El Adra & Anba Ruwais Church St., 383 H',
+                contactDeliveryNote: 'Delivery within Hadayek El Ahram',
+                contactHoursTitle: 'Opening Hours',
+                contactHoursDaily: 'Daily: 12:00 PM – 12:00 AM',
+                contactHoursFriday: 'Friday: 1:00 PM – 12:00 AM',
+                contactSocialTitle: 'Pages & Social',
+                contactSocialSub: 'Follow us on Instagram and Facebook for new items & updates.',
+                footerTagline: 'Food & Accessories for Pets',
+                footerDesc: 'Your shop for food and accessories for Dogs, Cats, Birds, and Fish with good quality and fair prices in Hadayek El Ahram.',
+                footerCatsTitle: 'Shop Categories',
+                footerCatDog: 'Dog Food & Supplies',
+                footerCatCat: 'Cat Food & Supplies',
+                footerCatBird: 'Bird Seeds & Accessories',
+                footerCatFish: 'Fish Food & Aquarium Decor',
+                footerAddrTitle: 'Address & Hours',
+                footerAddrText: '📍 Hadayek El Ahram, 383 H El-Adraa & Anba Ruwais Church St.',
+                footerDelivery: '🛵 Delivery within Hadayek El Ahram',
+                footerDaily: '🕒 Daily: 12:00 PM – 12:00 AM',
+                footerFri: '🕒 Friday: 1:00 PM – 12:00 AM',
+                footerRights: '© 2026 PETS HUT — All Rights Reserved',
+                cartEmpty: 'Your cart is currently empty. Add items to place an order.',
+                subtotalLabel: 'Subtotal',
+                deliveryFeeLabel: 'Hadayek El Ahram Delivery',
+                totalLabel: 'Total',
+                checkoutName: 'Name *',
+                checkoutPhone: 'Phone Number *',
+                checkoutAddress: 'Address in Hadayek El Ahram (Gate / Street / Building) *',
+                paymentMethodTitle: 'Payment Method',
+                payCash: '💵 Cash on Delivery',
+                payOnline: '💳 Online Payment (InstaPay / Wallet)',
+                onlinePaymentDetails: 'With online payment, your order is recorded and confirmed, and we will contact you with transfer details (InstaPay / mobile wallet) before dispatch.',
+                checkoutNotes: 'Order Notes (Optional)',
+                confirmOrderBtn: 'Confirm Order Now ✓',
+                adminLinkBtn: 'Admin Orders Login',
+                adminPanelTitle: 'Orders & Customers Dashboard',
+                adminPassHint: 'Enter admin password to view saved orders and customer details.',
+                adminPassPlaceholder: 'Password...',
+                adminEnterBtn: 'Enter',
+                adminLockBtn: 'Lock Panel',
+                adminOrdersHeading: 'Confirmed Orders',
+                adminCustomersHeading: 'Registered Customers',
+                noOrdersYet: 'No saved orders yet.',
+                noCustomersYet: 'No registered customers yet.'
+            }
+        };
+        // ===================== لمسات كريسماس بسيطة وهادية في الهوم فقط =====================
+        function createFestiveSvg(kind, size) {
+            if (kind === 'tree') {
+                return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 3L6 11H10L5 17H19L14 11H18L12 3Z" fill="#2E5841"/>
+                    <rect x="10.5" y="17" width="3" height="3.5" rx="0.8" fill="#9A6B43"/>
+                </svg>`;
+            }
+            if (kind === 'gift') {
+                return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="4" y="10" width="16" height="10" rx="2" fill="#C94A4A"/>
+                    <rect x="3" y="7" width="18" height="3.5" rx="1.2" fill="#C94A4A"/>
+                    <path d="M12 7V20" stroke="#FAF6EE" stroke-width="1.8"/>
+                    <path d="M12 7C10.5 5 8 5 8 6.5C8 7.5 10.5 7.5 12 7ZM12 7C13.5 5 16 5 16 6.5C16 7.5 13.5 7.5 12 7Z" stroke="#E5A93C" stroke-width="1.5" fill="none"/>
+                </svg>`;
+            }
+            return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="2.6" fill="#C5956B"/>
+                <path d="M12 4V20M4 12H20M6.3 6.3L17.7 17.7M17.7 6.3L6.3 17.7" stroke="#C5956B" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>`;
+        }
+
+        function createFallingFestiveElements() {
+            const container = document.getElementById('festive-overlay');
+            if (!container) return;
+            container.innerHTML = '';
+
+            // أشكال SVG بسيطة وهادية بتنزل فقط في منطقة الهوم وبتخف بعده
+            const kinds = ['snow', 'tree', 'gift', 'snow', 'snow'];
+            const count = 10;
+
+            for (let i = 0; i < count; i++) {
+                const item = document.createElement('span');
+                item.className = 'tiny-xmas';
+                const kind = kinds[i % kinds.length];
+                const size = kind === 'snow' ? 12 + Math.random() * 4 : 14 + Math.random() * 4;
+                item.innerHTML = createFestiveSvg(kind, Math.round(size));
+
+                const leftPercent = 4 + (i * 9.5) + (Math.random() * 3);
+                const duration = 11 + Math.random() * 7;
+                const delay = -(Math.random() * 12);
+
+                item.style.left = `${Math.min(leftPercent, 95)}%`;
+                item.style.animationDuration = `${duration}s`;
+                item.style.animationDelay = `${delay}s`;
+
+                container.appendChild(item);
+            }
+        }
+
+        // ===================== حالة الفتح والإغلاق التلقائية =====================
+        function updateStoreStatusBadge() {
+            const badge = document.getElementById('live-status-badge');
+            const contactPill = document.getElementById('contact-status-pill');
+
+            const now = new Date();
+            const day = now.getDay(); // 5 = الجمعة
+            const hour = now.getHours();
+
+            const openHour = day === 5 ? 13 : 12;
+            const isOpen = hour >= openHour;
+
+            const t = I18N[state.lang];
+            const label = isOpen ? t.statusOpen : t.statusClosed;
+
+            if (badge) {
+                badge.innerHTML = isOpen
+                    ? `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>${label}</span>`
+                    : `<span class="w-2 h-2 rounded-full bg-amber-300"></span><span>${label}</span>`;
+            }
+
+            if (contactPill) {
+                contactPill.textContent = label;
+            }
+        }
+
+        function updateCloudStatusText() {
+            const el = document.getElementById('admin-cloud-status');
+            if (!el) return;
+            if (state.lang === 'ar') {
+                el.textContent = state.cloudReady
+                    ? '☁️ متصل بالحفظ السحابي المباشر'
+                    : '💾 وضع الجلسة الحالية (يتم حفظ الطلبات والعملاء أثناء الجلسة)';
+            } else {
+                el.textContent = state.cloudReady
+                    ? '☁️ Connected to Live Cloud Storage'
+                    : '💾 Session Memory Mode (Orders & customers saved in session)';
+            }
+        }
+
+        // ===================== تطبيق اللغة والدارك/لايت مود =====================
+        function applyTheme() {
+            const root = document.documentElement;
+            if (state.dark) {
+                root.classList.add('dark');
+                document.getElementById('theme-icon').textContent = '☀️';
+            } else {
+                root.classList.remove('dark');
+                document.getElementById('theme-icon').textContent = '🌙';
+            }
+        }
+
+        function applyLanguage() {
+            const root = document.documentElement;
+            const isAr = state.lang === 'ar';
+            root.lang = isAr ? 'ar' : 'en';
+            root.dir = isAr ? 'rtl' : 'ltr';
+
+            document.getElementById('lang-toggle-btn').textContent = isAr ? 'EN' : 'عربي';
+
+            const t = I18N[state.lang];
+            document.querySelectorAll('[data-i18n]').forEach((el) => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key]) el.textContent = t[key];
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (t[key]) el.placeholder = t[key];
+            });
+
+            updateStoreStatusBadge();
+            updateCloudStatusText();
+            updateAuthButtonLabel();
+            renderProducts();
+            renderCart();
+            renderAdminDashboard();
+        }
+
+        // ===================== عرض المنتجات وأزرار (+ / -) والعدد =====================
+        function getProductQuantity(productId) {
+            return state.cart[productId] || 0;
+        }
+
+        function changeProductQuantity(productId, delta) {
+            const current = getProductQuantity(productId);
+            const next = current + delta;
+            if (next <= 0) {
+                delete state.cart[productId];
+            } else {
+                state.cart[productId] = next;
+            }
+            renderProducts();
+            renderCart();
+            updateCartBadge();
+        }
+
+        function updateCartBadge() {
+            const totalItems = Object.values(state.cart).reduce((sum, q) => sum + q, 0);
+            document.getElementById('cart-total-badge').textContent = totalItems;
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const summaryEl = document.getElementById('active-filter-summary');
+            const t = I18N[state.lang];
+
+            const filtered = PRODUCTS.filter((p) => {
+                const matchAnimal = state.animalFilter === 'all' || p.animal === state.animalFilter;
+                const matchType = state.typeFilter === 'all' || p.type === state.typeFilter;
+                const q = state.searchQuery.trim().toLowerCase();
+                const nameText = (state.lang === 'ar' ? p.ar.name : p.en.name).toLowerCase();
+                const descText = (state.lang === 'ar' ? p.ar.desc : p.en.desc).toLowerCase();
+                const matchSearch = !q || nameText.includes(q) || descText.includes(q);
+                return matchAnimal && matchType && matchSearch;
+            });
+
+            if (summaryEl) {
+                const countText = state.lang === 'ar' ? `عرض ${filtered.length} منتج` : `Showing ${filtered.length} items`;
+                summaryEl.textContent = countText;
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 rounded-3xl bg-white/70 dark:bg-nightCard border border-wood/15 dark:border-nightBorder">
+                        <p class="text-sm font-bold text-forest/75 dark:text-cream/75">
+                            ${state.lang === 'ar' ? 'لا توجد منتجات مطابقة للبحث أو الفلتر الحالي.' : 'No matching products found.'}
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered
+                .map((p) => {
+                    const info = state.lang === 'ar' ? p.ar : p.en;
+                    const qty = getProductQuantity(p.id);
+                    const typeBadge =
+                        p.type === 'food'
+                            ? state.lang === 'ar'
+                                ? 'أكل'
+                                : 'Food'
+                            : state.lang === 'ar'
+                            ? 'إكسسوارات'
+                            : 'Accessories';
+
+                    const actionControl =
+                        qty > 0
+                            ? `
+                            <div class="flex items-center justify-between gap-1.5 bg-forest dark:bg-wood text-cream rounded-full px-2 py-1">
+                                <button type="button" data-qty-minus="${p.id}" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 font-extrabold text-sm flex items-center justify-center cursor-pointer" aria-label="Decrease">−</button>
+                                <span class="px-2 text-xs sm:text-sm font-extrabold">${qty}</span>
+                                <button type="button" data-qty-plus="${p.id}" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 font-extrabold text-sm flex items-center justify-center cursor-pointer" aria-label="Increase">+</button>
+                            </div>
+                        `
+                            : `
+                            <button type="button" data-qty-plus="${p.id}" class="px-3.5 py-2 rounded-full bg-forest dark:bg-wood hover:bg-forestLight dark:hover:bg-woodLight text-cream text-xs font-bold shadow-sm transition-all cursor-pointer">
+                                ${t.addToCart}
+                            </button>
+                        `;
+
+                    return `
+                        <article class="product-card flex flex-col justify-between p-4 rounded-3xl bg-white/95 dark:bg-nightCard border border-wood/15 dark:border-nightBorder shadow-sm">
+                            <div>
+                                <div class="mb-3">
+                                    <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-creamDark dark:bg-nightSurface text-forest dark:text-cream border border-wood/15 dark:border-nightBorder">${typeBadge}</span>
+                                </div>
+
+                                <div class="w-full h-32 rounded-2xl bg-cream/90 dark:bg-nightSurface border border-wood/15 dark:border-nightBorder flex items-center justify-center mb-3.5">
+                                    <span class="text-5xl">${p.emoji}</span>
+                                </div>
+
+                                <h3 class="font-extrabold text-sm sm:text-base text-forest dark:text-cream leading-snug">${info.name}</h3>
+                                <p class="text-xs text-forest/70 dark:text-cream/70 mt-1.5 line-clamp-2 leading-relaxed">${info.desc}</p>
+                            </div>
+
+                            <div class="flex items-center justify-between gap-2 pt-3.5 mt-4 border-t border-wood/10 dark:border-nightBorder">
+                                <div class="font-extrabold text-sm sm:text-base text-forest dark:text-honey">
+                                    ${p.price} <span class="text-[11px] font-bold">${t.currency}</span>
+                                </div>
+                                ${actionControl}
+                            </div>
+                        </article>
+                    `;
+                })
+                .join('');
+
+            grid.querySelectorAll('[data-qty-plus]').forEach((btn) => {
+                btn.addEventListener('click', () => changeProductQuantity(btn.getAttribute('data-qty-plus'), 1));
+            });
+
+            grid.querySelectorAll('[data-qty-minus]').forEach((btn) => {
+                btn.addEventListener('click', () => changeProductQuantity(btn.getAttribute('data-qty-minus'), -1));
+            });
+        }
+
+        // ===================== عرض السلة وحساب الإجمالي =====================
+        function renderCart() {
+            const container = document.getElementById('cart-items-container');
+            const summaryBox = document.getElementById('cart-summary-box');
+            const t = I18N[state.lang];
+
+            const entries = Object.entries(state.cart).filter(([, q]) => q > 0);
+
+            if (entries.length === 0) {
+                container.innerHTML = `
+                    <div class="p-6 rounded-2xl bg-white/70 dark:bg-nightSurface border border-wood/15 dark:border-nightBorder text-center text-sm text-forest/75 dark:text-cream/75">
+                        ${t.cartEmpty}
+                    </div>
+                `;
+                summaryBox.classList.add('hidden');
+                return;
+            }
+
+            summaryBox.classList.remove('hidden');
+            let subtotal = 0;
+
+            container.innerHTML = entries
+                .map(([id, qty]) => {
+                    const product = PRODUCTS.find((item) => item.id === id);
+                    if (!product) return '';
+                    const lineTotal = product.price * qty;
+                    subtotal += lineTotal;
+                    const name = state.lang === 'ar' ? product.ar.name : product.en.name;
+
+                    return `
+                        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-white/90 dark:bg-nightSurface border border-wood/15 dark:border-nightBorder">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="text-xl shrink-0">${product.emoji}</span>
+                                <div class="truncate">
+                                    <div class="text-xs sm:text-sm font-bold text-forest dark:text-cream truncate">${name}</div>
+                                    <div class="text-xs text-forest/65 dark:text-cream/65">${lineTotal} ${t.currency}</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button type="button" data-cart-minus="${id}" class="w-7 h-7 rounded-full bg-creamDark dark:bg-nightCard border border-wood/20 font-bold text-sm cursor-pointer">−</button>
+                                <span class="w-6 text-center text-xs font-extrabold">${qty}</span>
+                                <button type="button" data-cart-plus="${id}" class="w-7 h-7 rounded-full bg-creamDark dark:bg-nightCard border border-wood/20 font-bold text-sm cursor-pointer">+</button>
+                            </div>
+                        </div>
+                    `;
+                })
+                .join('');
+
+            document.getElementById('cart-subtotal').textContent = `${subtotal} ${t.currency}`;
+            document.getElementById('cart-delivery').textContent = `${DELIVERY_FEE} ${t.currency}`;
+            document.getElementById('cart-total').textContent = `${subtotal + DELIVERY_FEE} ${t.currency}`;
+
+            container.querySelectorAll('[data-cart-plus]').forEach((btn) => {
+                btn.addEventListener('click', () => changeProductQuantity(btn.getAttribute('data-cart-plus'), 1));
+            });
+            container.querySelectorAll('[data-cart-minus]').forEach((btn) => {
+                btn.addEventListener('click', () => changeProductQuantity(btn.getAttribute('data-cart-minus'), -1));
+            });
+        }
+
+        // ===================== تسجيل الدخول / إنشاء حساب للعملاء =====================
+        function openAuthModal(mode = 'login') {
+            state.authMode = mode;
+            const modal = document.getElementById('auth-modal');
+            const t = I18N[state.lang];
+
+            const isSignup = mode === 'signup';
+            document.getElementById('auth-modal-title').textContent = isSignup ? t.signupTitle : t.loginTitle;
+            document.getElementById('auth-submit-btn').textContent = isSignup ? t.signupSubmit : t.loginSubmit;
+            document.getElementById('signup-extra-fields').classList.toggle('hidden', !isSignup);
+
+            const tabLogin = document.getElementById('tab-login');
+            const tabSignup = document.getElementById('tab-signup');
+            if (!isSignup) {
+                tabLogin.className = 'flex-1 py-1.5 rounded-full text-xs font-bold bg-forest text-cream cursor-pointer';
+                tabSignup.className = 'flex-1 py-1.5 rounded-full text-xs font-bold text-forest dark:text-cream cursor-pointer';
+            } else {
+                tabSignup.className = 'flex-1 py-1.5 rounded-full text-xs font-bold bg-forest text-cream cursor-pointer';
+                tabLogin.className = 'flex-1 py-1.5 rounded-full text-xs font-bold text-forest dark:text-cream cursor-pointer';
+            }
+
+            document.getElementById('auth-feedback').textContent = '';
+            document.getElementById('auth-logout-btn').classList.toggle('hidden', !state.currentUser);
+
+            if (state.currentUser) {
+                document.getElementById('auth-name').value = state.currentUser.name || '';
+                document.getElementById('auth-phone').value = state.currentUser.phone || '';
+                document.getElementById('auth-address').value = state.currentUser.address || '';
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAuthModal() {
+            const modal = document.getElementById('auth-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function updateAuthButtonLabel() {
+            const lbl = document.getElementById('auth-btn-label');
+            if (!lbl) return;
+            if (state.currentUser && state.currentUser.name) {
+                lbl.textContent = state.currentUser.name.split(' ')[0];
+            } else {
+                lbl.textContent = I18N[state.lang].authBtn;
+            }
+        }
+
+        async function handleAuthSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('auth-name').value.trim();
+            const phone = document.getElementById('auth-phone').value.trim();
+            const address = document.getElementById('auth-address').value.trim();
+            const feedback = document.getElementById('auth-feedback');
+
+            if (!name || !phone) return;
+
+            const customerData = {
+                name,
+                phone,
+                address,
+                mode: state.authMode,
+                updatedAt: Date.now()
+            };
+
+            state.currentUser = customerData;
+            updateAuthButtonLabel();
+
+            // تعبئة بيانات العميل في السلة تلقائياً
+            document.getElementById('order-name').value = name;
+            document.getElementById('order-phone').value = phone;
+            if (address) document.getElementById('order-address').value = address;
+
+            const existingIdx = state.customers.findIndex((c) => c.phone === phone);
+            if (existingIdx >= 0) {
+                state.customers[existingIdx] = { ...state.customers[existingIdx], ...customerData };
+            } else {
+                state.customers.unshift(customerData);
+            }
+
+            if (state.cloudReady && state.db && state.userId) {
+                try {
+                    const safeDocId = phone.replace(/[^a-zA-Z0-9_-]/g, '_') || `cust_${Date.now()}`;
+                    await setDoc(doc(state.db, 'artifacts', state.appId, 'public', 'data', 'customers', safeDocId), customerData);
+                } catch (err) {
+                    console.error('Error saving customer:', err);
+                }
+            }
+
+            renderAdminDashboard();
+            feedback.textContent =
+                state.lang === 'ar'
+                    ? 'تم حفظ بيانات حسابك بنجاح.'
+                    : 'Your account details have been saved.';
+
+            setTimeout(() => closeAuthModal(), 650);
+        }
+
+        // ===================== تأكيد الطلب وحفظه =====================
+        async function handleCheckoutSubmit(e) {
+            e.preventDefault();
+            const feedback = document.getElementById('checkout-feedback');
+            const entries = Object.entries(state.cart).filter(([, q]) => q > 0);
+
+            if (entries.length === 0) {
+                feedback.textContent =
+                    state.lang === 'ar' ? 'من فضلك أضف منتجات للسلة أولاً.' : 'Please add items to the cart first.';
+                return;
+            }
+
+            const name = document.getElementById('order-name').value.trim();
+            const phone = document.getElementById('order-phone').value.trim();
+            const address = document.getElementById('order-address').value.trim();
+            const notes = document.getElementById('order-notes').value.trim();
+            const paymentInput = document.querySelector('input[name="paymentMethod"]:checked');
+            const paymentMethod = paymentInput ? paymentInput.value : 'cash';
+
+            const items = entries.map(([id, qty]) => {
+                const p = PRODUCTS.find((item) => item.id === id);
+                return {
+                    id,
+                    name: p ? p.ar.name : id,
+                    qty,
+                    price: p ? p.price : 0
+                };
+            });
+
+            const subtotal = items.reduce((sum, item) => sum + item.price * item.qty, 0);
+            const total = subtotal + DELIVERY_FEE;
+
+            const orderRecord = {
+                customerName: name,
+                customerPhone: phone,
+                customerAddress: address,
+                paymentMethod,
+                notes,
+                items,
+                subtotal,
+                deliveryFee: DELIVERY_FEE,
+                total,
+                status: 'confirmed',
+                createdAt: Date.now()
+            };
+
+            // حفظ العميل أيضاً إذا لم يكن مسجلاً
+            const custIdx = state.customers.findIndex((c) => c.phone === phone);
+            const custObj = { name, phone, address, updatedAt: Date.now() };
+            if (custIdx >= 0) {
+                state.customers[custIdx] = { ...state.customers[custIdx], ...custObj };
+            } else {
+                state.customers.unshift(custObj);
+            }
+
+            state.orders.unshift(orderRecord);
+
+            if (state.cloudReady && state.db && state.userId) {
+                try {
+                    await addDoc(collection(state.db, 'artifacts', state.appId, 'public', 'data', 'orders'), orderRecord);
+                    const safeDocId = phone.replace(/[^a-zA-Z0-9_-]/g, '_') || `cust_${Date.now()}`;
+                    await setDoc(doc(state.db, 'artifacts', state.appId, 'public', 'data', 'customers', safeDocId), custObj);
+                } catch (err) {
+                    console.error('Error saving order:', err);
+                }
+            }
+
+            // تفريغ السلة بعد التأكيد
+            state.cart = {};
+            updateCartBadge();
+            renderProducts();
+            renderCart();
+            renderAdminDashboard();
+
+            const payLabel =
+                paymentMethod === 'online'
+                    ? state.lang === 'ar'
+                        ? 'دفع أونلاين'
+                        : 'Online Payment'
+                    : state.lang === 'ar'
+                    ? 'كاش عند الاستلام'
+                    : 'Cash on Delivery';
+
+            feedback.textContent =
+                state.lang === 'ar'
+                    ? `تم تأكيد طلبك بنجاح (${payLabel}) — الإجمالي ${total} ج.م.`
+                    : `Order confirmed (${payLabel}) — Total ${total} EGP.`;
+        }
+
+        // ===================== لوحة الأدمن =====================
+        function openAdminModal() {
+            const modal = document.getElementById('admin-modal');
+            document.getElementById('admin-login-error').textContent = '';
+            document.getElementById('admin-pass-input').value = '';
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAdminModal() {
+            const modal = document.getElementById('admin-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function renderAdminDashboard() {
+            const ordersContainer = document.getElementById('admin-orders-list');
+            const customersContainer = document.getElementById('admin-customers-list');
+            if (!ordersContainer || !customersContainer) return;
+
+            const t = I18N[state.lang];
+
+            if (state.orders.length === 0) {
+                ordersContainer.innerHTML = `<p class="text-xs text-forest/70 dark:text-cream/70">${t.noOrdersYet}</p>`;
+            } else {
+                ordersContainer.innerHTML = state.orders
+                    .map((ord, idx) => {
+                        const payText =
+                            ord.paymentMethod === 'online'
+                                ? state.lang === 'ar'
+                                    ? 'دفع أونلاين'
+                                    : 'Online'
+                                : state.lang === 'ar'
+                                ? 'كاش عند الاستلام'
+                                : 'Cash';
+                        const itemsLine = (ord.items || []).map((i) => `${i.name} × ${i.qty}`).join('، ');
+                        const dateStr = ord.createdAt ? new Date(ord.createdAt).toLocaleString(state.lang === 'ar' ? 'ar-EG' : 'en-US') : '';
+
+                        return `
+                            <div class="p-4 rounded-2xl bg-white/90 dark:bg-nightSurface border border-wood/15 dark:border-nightBorder space-y-1.5 text-xs sm:text-sm">
+                                <div class="flex flex-wrap items-center justify-between gap-2 font-extrabold text-forest dark:text-cream">
+                                    <span>#${state.orders.length - idx} — ${ord.customerName} (${ord.customerPhone})</span>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-wood/15 text-wood dark:text-honey text-xs">${payText} • ${ord.total} ${t.currency}</span>
+                                </div>
+                                <div class="text-xs text-forest/75 dark:text-cream/75">📍 ${ord.customerAddress}</div>
+                                <div class="text-xs text-forest/85 dark:text-cream/85 font-semibold">🛒 ${itemsLine}</div>
+                                ${ord.notes ? `<div class="text-xs text-wood dark:text-woodLight">📝 ${ord.notes}</div>` : ''}
+                                ${dateStr ? `<div class="text-[11px] text-forest/55 dark:text-cream/55">${dateStr}</div>` : ''}
+                            </div>
+                        `;
+                    })
+                    .join('');
+            }
+
+            if (state.customers.length === 0) {
+                customersContainer.innerHTML = `<p class="text-xs text-forest/70 dark:text-cream/70">${t.noCustomersYet}</p>`;
+            } else {
+                customersContainer.innerHTML = state.customers
+                    .map(
+                        (c) => `
+                        <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-2xl bg-white/85 dark:bg-nightSurface border border-wood/15 dark:border-nightBorder text-xs">
+                            <span class="font-bold text-forest dark:text-cream">👤 ${c.name}</span>
+                            <span class="text-forest/80 dark:text-cream/80">📞 ${c.phone}</span>
+                            ${c.address ? `<span class="text-forest/70 dark:text-cream/70">📍 ${c.address}</span>` : ''}
+                        </div>
+                    `
+                    )
+                    .join('');
+            }
+        }
+
+        // ===================== ربط الأحداث =====================
+        document.getElementById('lang-toggle-btn')?.addEventListener('click', () => {
+            state.lang = state.lang === 'ar' ? 'en' : 'ar';
+            applyLanguage();
+        });
+
+        document.getElementById('theme-toggle-btn')?.addEventListener('click', () => {
+            state.dark = !state.dark;
+            applyTheme();
+        });
+
+        document.querySelectorAll('.animal-card').forEach((card) => {
+            card.addEventListener('click', () => {
+                const animal = card.getAttribute('data-animal-filter');
+                state.animalFilter = animal;
+                document.querySelectorAll('.animal-card').forEach((c) => {
+                    const active = c.getAttribute('data-animal-filter') === animal;
+                    const isFishCard = c.getAttribute('data-animal-filter') === 'fish';
+                    const extraSpan = isFishCard ? ' col-span-2 sm:col-span-1' : '';
+                    const titleEl = c.querySelector('div.font-extrabold');
+                    const subEl = c.querySelector('div.text-\\[11px\\]');
+
+                    if (active) {
+                        c.className = `animal-card p-4 rounded-2xl bg-forest dark:bg-wood text-cream border border-forest dark:border-wood text-start transition-all cursor-pointer shadow-sm${extraSpan}`;
+                        if (titleEl) titleEl.className = 'font-extrabold text-sm text-cream';
+                        if (subEl) subEl.className = 'text-[11px] text-cream/85 mt-0.5';
+                    } else {
+                        c.className = `animal-card p-4 rounded-2xl bg-white/90 dark:bg-nightCard border border-wood/15 dark:border-nightBorder hover:border-wood text-start transition-all cursor-pointer${extraSpan}`;
+                        if (titleEl) titleEl.className = 'font-extrabold text-sm text-forest dark:text-cream';
+                        if (subEl) subEl.className = 'text-[11px] text-forest/65 dark:text-cream/65 mt-0.5';
+                    }
+                });
+                renderProducts();
+                document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        const resetFiltersBtn = document.getElementById('reset-filters-btn');
+        if (resetFiltersBtn) {
+            resetFiltersBtn.addEventListener('click', () => {
+                state.animalFilter = 'all';
+                state.typeFilter = 'all';
+                state.searchQuery = '';
+                const searchInput = document.getElementById('search-input');
+                if (searchInput) searchInput.value = '';
+                document.querySelectorAll('.type-pill').forEach((btn) => {
+                    const isAll = btn.getAttribute('data-type-filter') === 'all';
+                    btn.className = isAll
+                        ? 'type-pill px-4 py-2 rounded-full text-xs font-bold bg-forest text-cream cursor-pointer'
+                        : 'type-pill px-4 py-2 rounded-full text-xs font-bold bg-creamDark dark:bg-nightCard text-forest dark:text-cream border border-wood/20 dark:border-nightBorder cursor-pointer';
+                });
+                renderProducts();
+            });
+        }
+
+        document.querySelectorAll('.type-pill').forEach((pill) => {
+            pill.addEventListener('click', () => {
+                state.typeFilter = pill.getAttribute('data-type-filter');
+                document.querySelectorAll('.type-pill').forEach((b) => {
+                    const active = b.getAttribute('data-type-filter') === state.typeFilter;
+                    b.className = active
+                        ? 'type-pill px-4 py-2 rounded-full text-xs font-bold bg-forest text-cream cursor-pointer'
+                        : 'type-pill px-4 py-2 rounded-full text-xs font-bold bg-creamDark dark:bg-nightCard text-forest dark:text-cream border border-wood/20 dark:border-nightBorder cursor-pointer';
+                });
+                renderProducts();
+            });
+        });
+
+        document.getElementById('search-input')?.addEventListener('input', (e) => {
+            state.searchQuery = e.target.value;
+            renderProducts();
+        });
+
+        // السلة
+        document.getElementById('open-cart-btn')?.addEventListener('click', () => {
+            document.getElementById('checkout-feedback').textContent = '';
+            renderCart();
+            const modal = document.getElementById('cart-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        });
+
+        document.getElementById('close-cart-btn')?.addEventListener('click', () => {
+            const modal = document.getElementById('cart-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        });
+
+        document.querySelectorAll('input[name="paymentMethod"]').forEach((radio) => {
+            radio.addEventListener('change', () => {
+                const note = document.getElementById('online-payment-note');
+                note.classList.toggle('hidden', radio.value !== 'online' || !radio.checked);
+            });
+        });
+
+        document.getElementById('checkout-form')?.addEventListener('submit', handleCheckoutSubmit);
+
+        // تسجيل الدخول / حساب جديد
+        document.getElementById('open-auth-btn')?.addEventListener('click', () => openAuthModal(state.currentUser ? 'login' : 'login'));
+        document.getElementById('close-auth-btn')?.addEventListener('click', closeAuthModal);
+        document.getElementById('tab-login')?.addEventListener('click', () => openAuthModal('login'));
+        document.getElementById('tab-signup')?.addEventListener('click', () => openAuthModal('signup'));
+        document.getElementById('auth-form')?.addEventListener('submit', handleAuthSubmit);
+        document.getElementById('auth-logout-btn')?.addEventListener('click', () => {
+            state.currentUser = null;
+            updateAuthButtonLabel();
+            document.getElementById('auth-logout-btn').classList.add('hidden');
+            document.getElementById('auth-feedback').textContent =
+                state.lang === 'ar' ? 'تم تسجيل الخروج.' : 'Logged out.';
+        });
+
+        // الأدمن
+        document.getElementById('open-admin-btn')?.addEventListener('click', openAdminModal);
+        document.getElementById('close-admin-btn')?.addEventListener('click', closeAdminModal);
+
+        document.getElementById('admin-login-submit')?.addEventListener('click', () => {
+            const pass = document.getElementById('admin-pass-input').value;
+            const errEl = document.getElementById('admin-login-error');
+            if (pass === ADMIN_PASSCODE) {
+                errEl.textContent = '';
+                document.getElementById('admin-login-box').classList.add('hidden');
+                document.getElementById('admin-dashboard').classList.remove('hidden');
+                renderAdminDashboard();
+            } else {
+                errEl.textContent =
+                    state.lang === 'ar' ? 'كلمة المرور غير صحيحة.' : 'Incorrect password.';
+            }
+        });
+
+        document.getElementById('admin-lock-btn')?.addEventListener('click', () => {
+            document.getElementById('admin-dashboard').classList.add('hidden');
+            document.getElementById('admin-login-box').classList.remove('hidden');
+            document.getElementById('admin-pass-input').value = '';
+        });
+
+        // ===================== تهيئة الحفظ السحابي (اختياري) =====================
+        async function initCloudStorage() {
+            try {
+                const rawConfig = typeof __firebase_config !== 'undefined' ? __firebase_config : null;
+                if (!rawConfig) {
+                    state.cloudReady = false;
+                    updateCloudStatusText();
+                    return;
+                }
+
+                const firebaseConfig = typeof rawConfig === 'string' ? JSON.parse(rawConfig) : rawConfig;
+                if (!firebaseConfig || !firebaseConfig.apiKey) {
+                    state.cloudReady = false;
+                    updateCloudStatusText();
+                    return;
+                }
+
+                const app = initializeApp(firebaseConfig);
+                const auth = getAuth(app);
+                const db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                state.appId = typeof __app_id !== 'undefined' && __app_id ? __app_id : 'pets-hut-app';
+                state.db = db;
+                state.userId = auth.currentUser ? auth.currentUser.uid : 'guest';
+                state.cloudReady = true;
+                updateCloudStatusText();
+
+                const ordersRef = collection(db, 'artifacts', state.appId, 'public', 'data', 'orders');
+                onSnapshot(ordersRef, (snap) => {
+                    const loaded = [];
+                    snap.forEach((docSnap) => loaded.push(docSnap.data()));
+                    loaded.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    state.orders = loaded;
+                    renderAdminDashboard();
+                });
+
+                const customersRef = collection(db, 'artifacts', state.appId, 'public', 'data', 'customers');
+                onSnapshot(customersRef, (snap) => {
+                    const loadedCust = [];
+                    snap.forEach((docSnap) => loadedCust.push(docSnap.data()));
+                    loadedCust.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+                    state.customers = loadedCust;
+                    renderAdminDashboard();
+                });
+            } catch (err) {
+                console.warn('Cloud storage fallback to session memory:', err);
+                state.cloudReady = false;
+                updateCloudStatusText();
+            }
+        }
+
+        // تشغيل أولي
+        createFallingFestiveElements();
+        applyTheme();
+        applyLanguage();
+        updateCartBadge();
+        initCloudStorage();
+        setInterval(updateStoreStatusBadge, 60000);
+    </script>
+</body>
+</html>
